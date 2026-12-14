@@ -39,10 +39,11 @@ const WORDS: Word[] = [
   { word: "ЕРУЛІК", bg: "kishi", y: 985, meaning: "Жаңа көшіп келген *көршіні* шақырып, *дастарқан* жаю" },
   { word: "ШАШУ", bg: "uly", y: 830, meaning: "Той-қуанышта *бақ* тілеп, тәттілерді *шашу*", confetti: true },
 ];
+// Сцены выровнены по дикторскому файлу public/sozder/vo.mp3 (паузы silencedetect):
+// хук 0–2,6 · Сүйінші 3,1 · Көрімдік 7,5 · Байғазы 13,5 · Ерулік 18,7 · Шашу 23,2 · финал 27,2–30,1
 const HOOK = 3.0;
-const PER = 5.6;
-const OUTRO = 3.8;
-export const SOZ_DURATION = f(HOOK + WORDS.length * PER + OUTRO);
+const BOUNDS = [3.0, 7.3, 13.2, 18.4, 23.0, 26.95]; // начало каждого слова и финала
+export const SOZ_DURATION = f(30.1 + 1.6);
 
 // фон: оживлённая иллюстрация + затемнение
 const Backdrop: React.FC<{ bg: string }> = ({ bg }) => (
@@ -97,8 +98,8 @@ const WordScene: React.FC<{ w: Word; n: number }> = ({ w, n }) => {
   const glow = 0.6 + 0.4 * Math.sin(frame / 9);
   const hasMatte = w.bg !== "yurt";
   const tr = (d: number) => spring({ frame: frame - d, fps, config: { damping: 11, stiffness: 200 } });
-  const card = interpolate(frame, [f(1.7), f(2.1)], [0, 1], { ...clamp, easing: ease });
-  const qShake = (k: number) => Math.sin(frame / 2.2 + k) * 4 * Math.max(0, 1 - (frame - f(1.1)) / 20);
+  const card = interpolate(frame, [f(1.1), f(1.5)], [0, 1], { ...clamp, easing: ease });
+  const qShake = (k: number) => Math.sin(frame / 2.2 + k) * 4 * Math.max(0, 1 - (frame - f(0.6)) / 20);
   return (
     <Fade>
       <Backdrop bg={w.bg} />
@@ -158,7 +159,7 @@ const WordScene: React.FC<{ w: Word; n: number }> = ({ w, n }) => {
           <div
             key={l}
             style={{
-              transform: `scale(${tr(f(1.0) + k * 4)}) translateX(${qShake(k)}px)`,
+              transform: `scale(${tr(f(0.6) + k * 4)}) translateX(${qShake(k)}px)`,
               background: "rgba(10,15,30,0.7)",
               border: "3px solid rgba(255,255,255,0.4)",
               borderRadius: 40,
@@ -198,10 +199,10 @@ const WordScene: React.FC<{ w: Word; n: number }> = ({ w, n }) => {
         <Rich text={w.meaning} />
       </div>
       <Audio src={staticFile("ru/sfx_shimmer.wav")} volume={0.35} />
-      <Sequence from={f(1.0)} durationInFrames={20}>
+      <Sequence from={f(0.6)} durationInFrames={20}>
         <Audio src={staticFile("sfx/pop.wav")} volume={0.35} />
       </Sequence>
-      <Sequence from={f(1.7)} durationInFrames={30}>
+      <Sequence from={f(1.1)} durationInFrames={30}>
         <Audio src={staticFile("ru/sfx_chip.wav")} volume={0.5} />
       </Sequence>
     </Fade>
@@ -328,17 +329,19 @@ export const Sozder: React.FC = () => (
       <Hook />
     </Sequence>
     {WORDS.map((w, i) => (
-      <Sequence key={w.word} name={w.word} from={f(HOOK + i * PER)} durationInFrames={f(PER)}>
+      <Sequence key={w.word} name={w.word} from={f(BOUNDS[i])} durationInFrames={f(BOUNDS[i + 1] - BOUNDS[i])}>
         <WordScene w={w} n={i + 1} />
       </Sequence>
     ))}
-    <Sequence name="Outro" from={f(HOOK + WORDS.length * PER)}>
+    <Sequence name="Outro" from={f(BOUNDS[5])}>
       <Outro />
     </Sequence>
     {/* домбыра из «Қазақтың рулары» */}
     <Audio
       src={staticFile("ru/music.mp3")}
-      volume={(fr) => interpolate(fr, [0, 15, SOZ_DURATION - 40, SOZ_DURATION], [0, 0.5, 0.5, 0], clamp)}
+      volume={(fr) => interpolate(fr, [0, 15, SOZ_DURATION - 40, SOZ_DURATION], [0, 0.22, 0.22, 0], clamp)}
     />
+    {/* диктор Alex Bell — один файл на весь ролик */}
+    <Audio src={staticFile("sozder/vo.mp3")} />
   </AbsoluteFill>
 );
