@@ -13,6 +13,7 @@ import { Drive, DRIVE_DURATION, DRIVE_FPS } from "./drive/Drive";
 import { Ru, RU_DURATION, RU_FPS, RuCover } from "./ru/Ru";
 import { Batyr, BATYR_DURATION, BATYR_FPS } from "./batyr/Batyr";
 import { Sozder, SOZ_DURATION, SOZ_FPS } from "./sozder/Sozder";
+import { AjyrasuCover } from "./ajyrasu/Cover";
 import { calculateLessonMetadata, LessonVideo } from "./lesson/Lesson";
 import prompt101 from "./lesson/lessons/prompt-101.json";
 import videoPrompt from "./lesson/lessons/video-prompt.json";
@@ -293,6 +294,9 @@ export const RemotionRoot: React.FC = () => {
         fps={SOZ_FPS}
         durationInFrames={SOZ_DURATION}
       />
+      {/* Обложки «Ажырасу. 2-бөлім» */}
+      <Still id="AjyrasuCover" component={AjyrasuCover} width={1080} height={1920} defaultProps={{ vertical: true }} />
+      <Still id="AjyrasuCoverWide" component={AjyrasuCover} width={1280} height={720} defaultProps={{ vertical: false }} />
     </>
   );
 };
