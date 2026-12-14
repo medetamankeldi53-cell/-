@@ -12,6 +12,7 @@ import { Iz, IZ_DURATION, IZ_FPS } from "./iz/Iz";
 import { Drive, DRIVE_DURATION, DRIVE_FPS } from "./drive/Drive";
 import { Ru, RU_DURATION, RU_FPS, RuCover } from "./ru/Ru";
 import { Batyr, BATYR_DURATION, BATYR_FPS } from "./batyr/Batyr";
+import { Sozder, SOZ_DURATION, SOZ_FPS } from "./sozder/Sozder";
 import { calculateLessonMetadata, LessonVideo } from "./lesson/Lesson";
 import prompt101 from "./lesson/lessons/prompt-101.json";
 import videoPrompt from "./lesson/lessons/video-prompt.json";
@@ -282,6 +283,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={BATYR_FPS}
         durationInFrames={BATYR_DURATION}
+      />
+      {/* «Аудармасы жоқ 5 қазақ сөзі» — без генераций, на ассетах «Қазақтың рулары» */}
+      <Composition
+        id="Sozder"
+        component={Sozder}
+        width={1080}
+        height={1920}
+        fps={SOZ_FPS}
+        durationInFrames={SOZ_DURATION}
       />
     </>
   );
