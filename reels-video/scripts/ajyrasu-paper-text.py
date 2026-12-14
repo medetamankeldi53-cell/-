@@ -23,9 +23,7 @@ for i, line in enumerate(["АЖЫРАСУ ТУРАЛЫ", "ӨТІНІШ"]):
     w = d.textlength(line, font=f1); d.text(((W-w)/2, 50 + i*95), line, font=f1, fill=255)
 d.text((840, 850), "Қолы:", font=f2, fill=230)
 d.line([(970, 900), (1330, 900)], fill=200, width=3)
-# подпись-росчерк
-pts = [(990+i*4, 885 - 26*math.sin(i/5.0) - (8 if i%17<3 else 0)) for i in range(80)]
-d.line(pts, fill=235, width=5, joint="curve")
+# подписи нет: герой как раз собирается расписаться
 # «Келісемін» — пишется вслед за пером вдоль его линии (наклон −7°)
 hw = Image.new("L", (900, 220), 0); dh = ImageDraw.Draw(hw)
 dh.text((10, 30), "Келісемін", font=ImageFont.truetype(FI, 120), fill=255)
