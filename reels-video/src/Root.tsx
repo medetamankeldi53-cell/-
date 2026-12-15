@@ -16,6 +16,7 @@ import { Sozder, SOZ_DURATION, SOZ_FPS } from "./sozder/Sozder";
 import { AjyrasuCover } from "./ajyrasu/Cover";
 import { AjyrasuHook, AJ_DURATION, AJ_FPS } from "./ajyrasu/Hook";
 import { Stavka, ST_DURATION, ST_FPS } from "./stavka/Stavka";
+import { StavkaCover } from "./stavka/Cover";
 import { calculateLessonMetadata, LessonVideo } from "./lesson/Lesson";
 import prompt101 from "./lesson/lessons/prompt-101.json";
 import videoPrompt from "./lesson/lessons/video-prompt.json";
@@ -299,6 +300,8 @@ export const RemotionRoot: React.FC = () => {
       {/* Обложки «Ажырасу. 2-бөлім» */}
       <Composition id="AjyrasuHook" component={AjyrasuHook} width={1280} height={720} fps={AJ_FPS} durationInFrames={AJ_DURATION} />
       <Composition id="Stavka" component={Stavka} width={1280} height={720} fps={ST_FPS} durationInFrames={ST_DURATION} />
+      <Still id="StavkaCover" component={StavkaCover} width={1080} height={1920} defaultProps={{ vertical: true }} />
+      <Still id="StavkaCoverWide" component={StavkaCover} width={1280} height={720} defaultProps={{ vertical: false }} />
       <Still id="AjyrasuCover" component={AjyrasuCover} width={1080} height={1920} defaultProps={{ vertical: true }} />
       <Still id="AjyrasuCoverWide" component={AjyrasuCover} width={1280} height={720} defaultProps={{ vertical: false }} />
     </>
